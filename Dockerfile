@@ -31,6 +31,11 @@ ENV PATH="/opt/venv/bin:${PATH}" \
     BRIDGE_DATA_DIR=/data \
     BRIDGE_VERSION=${BRIDGE_VERSION}
 
+# Pull in Debian security fixes newer than the base image's digest (perl-base CVEs).
+RUN apt-get update \
+ && apt-get upgrade -y --no-install-recommends \
+ && rm -rf /var/lib/apt/lists/*
+
 RUN groupadd --system --gid 1000 app \
  && useradd --system --uid 1000 --gid app --home-dir /app --shell /usr/sbin/nologin app \
  && mkdir -p /app /data \
