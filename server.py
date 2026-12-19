@@ -1,7 +1,11 @@
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
-#   "fastmcp>=2.10",
+#   "fastmcp>=2.10,<4",
+#   "authlib>=1.9.0",
+#   "pyjwt>=2.14.0",
+#   "anyio>=4.14.2",
+#   "certifi>=2026.10.18",
 #   "mistune>=3",
 #   "pygments>=2",
 #   "starlette>=0.40",
